@@ -6,7 +6,7 @@ Kannada-first video assessment platform for scalable workforce screening.
 
 ## 🔗 Live Demo (Recommended)
 
-👉 https://your-live-link
+👉 https://skillfit-ai-umber.vercel.app/index.html
 
 For quick evaluation, please use the live demo instead of local setup.
 
@@ -42,11 +42,11 @@ Candidate Video Input
 ### 👤 Candidate Side
 
 1. Open the application and enter candidate details:
-	- Name
-	- Mobile number
-	- Email (optional)
-	- Job role / position applied for
-	Then click **Continue**.
+   - Name
+   - Mobile number
+   - Email (optional)
+   - Job role / position applied for
+     Then click **Continue**.
 2. Select language
 3. Click **Start Interview**
 4. Allow camera access
