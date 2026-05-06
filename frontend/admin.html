@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillFit AI | Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <main class="shell">
+    <section class="hero card">
+      <div class="hero-copy">
+        <span class="eyebrow">Admin Control Room</span>
+        <h1>SkillFit AI Dashboard</h1>
+        <p>Review candidates, open video submissions, and filter screening results quickly.</p>
+        <div class="hero-badges">
+          <span>Candidate cards</span>
+          <span>Video + transcript</span>
+          <span>Fraud signals</span>
+        </div>
+      </div>
+      <a class="ghost-link" href="index.html">Candidate Flow</a>
+    </section>
+
+    <section id="loginCard" class="card screen active">
+      <div class="section-head">
+        <h2>Admin Login</h2>
+        <p>Dummy login for hackathon demonstration.</p>
+      </div>
+      <div class="grid two-col">
+        <label class="field">
+          <span>Username</span>
+          <input id="adminUsername" type="text" value="admin" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="adminPassword" type="password" value="admin123" />
+        </label>
+      </div>
+      <div class="cta-stack">
+        <button id="loginBtn" class="primary-btn large-btn">Login to Dashboard</button>
+        <p class="mini-note">Default: admin / admin123</p>
+      </div>
+    </section>
+
+    <section id="dashboardCard" class="card screen">
+      <div class="section-head compact">
+        <div>
+          <h2>Candidate List</h2>
+          <p>Filter by district, skill type, and status.</p>
+        </div>
+        <button id="logoutBtn" class="secondary-btn">Logout</button>
+      </div>
+
+      <div class="grid two-col">
+        <label class="field">
+          <span>Search district</span>
+          <input id="filterDistrict" type="text" placeholder="Bengaluru" />
+        </label>
+        <label class="field">
+          <span>Skill type</span>
+          <select id="filterSkill">
+            <option value="">All</option>
+            <option value="Warehouse">Warehouse</option>
+            <option value="Retail">Retail</option>
+            <option value="Customer Support">Customer Support</option>
+            <option value="Field Sales">Field Sales</option>
+            <option value="Delivery">Delivery</option>
+            <option value="Manufacturing">Manufacturing</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Status</span>
+          <select id="filterStatus">
+            <option value="">All</option>
+            <option value="Job Ready">Job Ready</option>
+            <option value="Needs Training">Needs Training</option>
+            <option value="Needs Manual Verification">Needs Manual Verification</option>
+            <option value="Low Quality Submission">Low Quality Submission</option>
+            <option value="Suspected Fraud">Suspected Fraud</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Quick search</span>
+          <input id="filterSearch" type="text" placeholder="Name, email, category" />
+        </label>
+      </div>
+
+      <div class="action-row action-row-top">
+        <button id="refreshBtn" class="primary-btn">Refresh List</button>
+        <span id="dashboardMeta" class="status-pill">0 candidates</span>
+      </div>
+
+      <div id="summaryStats" class="hero-badges summary-strip"></div>
+      <div id="candidateList" class="candidate-list"></div>
+    </section>
+  </main>
+
+  <div id="detailModal" class="modal hidden">
+    <div class="modal-panel card">
+      <div class="section-head compact">
+        <div>
+          <h2 id="detailName">Candidate</h2>
+          <p id="detailMeta">Details</p>
+        </div>
+        <button id="closeModalBtn" class="secondary-btn">Close</button>
+      </div>
+      <div class="grid two-col">
+        <div class="video-frame">
+          <video id="detailVideo" controls playsinline></video>
+        </div>
+        <div class="detail-stack">
+          <div class="detail-pill"><span>Score</span><strong id="detailScore">0</strong></div>
+          <div class="detail-pill"><span>Status</span><strong id="detailStatus">—</strong></div>
+          <div class="detail-pill"><span>Face</span><strong id="detailFace">—</strong></div>
+          <div class="detail-pill"><span>Confidence</span><strong id="detailConfidence">—</strong></div>
+          <div class="detail-pill detail-pill-wide"><span>AI Highlight Moments</span><strong>Low confidence / fraud cues</strong></div>
+        </div>
+      </div>
+      <div id="detailHighlights" class="highlight-list"></div>
+      <div class="question-card" style="margin-top: 16px;">
+        <h3 style="margin-top: 0;">Transcript</h3>
+        <p id="detailTranscript" class="transcript-text"></p>
+      </div>
+      <div class="question-card">
+        <h3 style="margin-top: 0;">Fraud Flags</h3>
+        <div id="detailFlags" class="hero-badges"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

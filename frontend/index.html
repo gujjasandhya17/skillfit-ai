@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillFit AI | Kannada-First Video Assessment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <main class="shell">
+    <section class="hero card">
+      <div class="hero-copy">
+        <span class="eyebrow">Government-ready workforce screening</span>
+        <h1>SkillFit AI</h1>
+        <p>
+          AI Interview in your language. Built for Kannada-first screening with video, voice,
+          and fraud checks for scalable hiring.
+        </p>
+        <div class="hero-badges">
+          <span>Kannada / Hindi / English</span>
+          <span>Real video recording</span>
+          <span>Face + fraud signals</span>
+        </div>
+      </div>
+      <a class="ghost-link" href="admin.html">Admin Dashboard</a>
+    </section>
+
+    <section id="landingScreen" class="card screen active">
+      <div class="section-head">
+        <h2>Start in one tap</h2>
+        <p>Minimal typing. High contrast. Voice-first flow for rural usability.</p>
+      </div>
+
+      <div class="grid two-col">
+        <label class="field">
+          <span>Full name</span>
+          <input id="candidateName" type="text" placeholder="Enter name" />
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input id="candidateEmail" type="email" placeholder="name@example.com" />
+        </label>
+        <label class="field">
+          <span>District</span>
+          <input id="candidateDistrict" type="text" placeholder="Bengaluru Rural" />
+        </label>
+        <label class="field">
+          <span>Skill type</span>
+          <select id="skillType">
+            <option value="Warehouse">Warehouse</option>
+            <option value="Retail">Retail</option>
+            <option value="Customer Support">Customer Support</option>
+            <option value="Field Sales">Field Sales</option>
+            <option value="Delivery">Delivery</option>
+            <option value="Manufacturing">Manufacturing</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="field language-picker">
+        <span>Choose language</span>
+        <div class="chip-row" id="languageChips">
+          <button class="chip active" data-lang="kn">ಕನ್ನಡ</button>
+          <button class="chip" data-lang="hi">हिन्दी</button>
+          <button class="chip" data-lang="en">English</button>
+        </div>
+      </div>
+
+      <div class="cta-stack">
+        <button id="startInterviewBtn" class="primary-btn large-btn">🎥 Start Interview</button>
+        <p class="mini-note">🤖 AI is analyzing your real-world communication skills</p>
+      </div>
+    </section>
+
+    <section id="interviewScreen" class="card screen">
+      <div class="section-head compact">
+        <div>
+          <h2>Live Interview</h2>
+          <p>Speak naturally. Use the big record button when you are ready.</p>
+        </div>
+        <div class="status-pill" id="sessionStatus">Ready</div>
+      </div>
+
+      <div class="video-frame">
+        <video id="cameraPreview" autoplay playsinline muted></video>
+        <div class="video-overlay">
+          <span id="faceStatus" class="status-badge success">Face check pending</span>
+          <span id="recordingStatus" class="status-badge danger">Not recording</span>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-top">
+          <span class="question-label">Question <strong id="questionIndex">1</strong>/<span id="questionTotal">3</span></span>
+          <button id="playQuestionBtn" class="icon-btn" aria-label="Play question">🔊</button>
+        </div>
+        <p id="questionText" class="question-text"></p>
+        <div class="voice-hint">🔊 Listening… ⏺ Recording…</div>
+        <button id="recordBtn" class="record-btn" type="button">🔴 Record Answer</button>
+        <div class="timer-row">
+          <div class="timer">
+            <span>Timer</span>
+            <strong id="timerValue">00:30</strong>
+          </div>
+          <div class="progress-shell">
+            <div id="questionProgress" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="nextQuestionBtn" class="secondary-btn">Next Question</button>
+        <button id="finishInterviewBtn" class="primary-btn">Finish & Submit</button>
+      </div>
+
+      <div class="transcript-panel">
+        <div class="panel-head">
+          <h3>Live Transcript</h3>
+          <span id="speechSupport" class="muted">Speech recognition on</span>
+        </div>
+        <p id="transcriptText" class="transcript-text">Your spoken words will appear here.</p>
+      </div>
+    </section>
+
+    <section id="processingScreen" class="card screen centered-screen">
+      <div class="loader-ring"></div>
+      <h2>Analyzing your responses...</h2>
+      <p id="aiMessage">Evaluating communication clarity...</p>
+      <p class="processing-note">🤖 AI is analyzing your real-world communication skills</p>
+      <div class="progress-shell wide">
+        <div id="analysisProgress" class="progress-fill"></div>
+      </div>
+      <span id="analysisPercent" class="status-pill">0%</span>
+    </section>
+
+    <section id="resultScreen" class="card screen result-screen">
+      <div class="result-header">
+        <h2>🤖 Assessment Complete</h2>
+        <p>AI-Generated Decision Report</p>
+      </div>
+
+      <!-- Progress Checkmarks -->
+      <div class="progress-checkmarks">
+        <div class="check-item">✔ Audio Quality Checked</div>
+        <div class="check-item">✔ Face Detection Completed</div>
+        <div class="check-item">✔ Response Evaluated</div>
+      </div>
+
+      <!-- Score Section -->
+      <div class="score-section">
+        <div class="score-circle">
+          <div class="score-value">
+            <strong id="scoreValue">0</strong>
+            <span>/100</span>
+          </div>
+          <span class="score-label">Your Score</span>
+        </div>
+        <div class="score-side">
+          <div id="resultCategory" class="category-badge large">Result</div>
+          <div class="ai-confidence-small">
+            <strong id="aiConfidenceScore">78</strong>% AI Confidence
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Summary -->
+      <div class="ai-summary-panel">
+        <h3>🧠 AI Assessment Summary</h3>
+        <p id="aiSummaryText">Candidate assessment summary will appear here.</p>
+      </div>
+
+      <!-- Detailed Analysis -->
+      <div class="analysis-grid">
+        <!-- Face Detection -->
+        <div class="analysis-card">
+          <h4>👤 Face Detection</h4>
+          <div class="analysis-content">
+            <p id="faceDetail">Face Status: ✅ Verified</p>
+          </div>
+        </div>
+
+        <!-- Confidence Level -->
+        <div class="analysis-card">
+          <h4>🧠 Confidence Level</h4>
+          <div class="analysis-content">
+            <p id="confidenceDetail">Confidence: 62%</p>
+            <p class="detail-info" id="confidenceReason">Moderate speaking clarity</p>
+          </div>
+        </div>
+
+        <!-- Fraud Detection -->
+        <div class="analysis-card fraud-card">
+          <h4>🚨 Fraud Detection</h4>
+          <div class="analysis-content">
+            <p id="fraudRiskLevel">Fraud Risk: LOW</p>
+            <div id="fraudReasons" class="fraud-reasons">
+              <p class="detail-info">No fraud signals detected</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final Classification -->
+      <div class="final-classification">
+        <p>Final Decision:</p>
+        <div id="finalClassification" class="final-badge">Job Ready</div>
+        <p id="finalMessage" class="final-message">Your interview result will appear here.</p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-row result-actions">
+        <button id="restartBtn" class="secondary-btn">🔁 Retake Interview</button>
+        <a href="admin.html" class="primary-btn link-btn">📊 View Dashboard</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

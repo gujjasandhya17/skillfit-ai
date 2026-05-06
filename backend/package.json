@@ -1,0 +1,16 @@
+{
+  "name": "skillfit-ai-backend",
+  "version": "1.0.0",
+  "description": "Backend for SkillFit AI - Kannada-first video assessment platform",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "morgan": "^1.10.0"
+  }
+}
